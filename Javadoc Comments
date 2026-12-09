@@ -1,0 +1,57 @@
+/**
+ * Entry point for the Candy Store Swing application.
+ * Initializes the repository, view, and controller on the Event Dispatch Thread.
+ */
+public class CandyStore
+
+/**
+ * Coordinates user actions between CandyView and CandyRepo.
+ * Handles form validation, create/update/delete operations, and table synchronization.
+ */
+public class CandyController
+
+/**
+ * Abstract base model for candy items in the store inventory.
+ * Stores shared attributes and requires subclasses to implement calculateSpecialPrice().
+ */
+public abstract class Candy
+
+/**
+ * Repository interface defining CRUD operations for persisting and retrieving Candy items.
+ */
+public interface CandyRepo
+
+/**
+ * In-memory cached implementation of CandyRepo backed by an SQLite database.
+ * Loads records into an ArrayList cache and synchronizes inserts, updates, and deletes with the database.
+ */
+public class CandyRepoList implements CandyRepo
+
+/**
+ * Factory utility for loading the SQLite JDBC driver and creating connections to candy.db.
+ */
+public class DBConnectionFactory
+
+/**
+ * Custom AbstractTableModel adapting a list of Candy objects for a Swing JTable.
+ * Exposes read-only inventory columns and notifies the table when underlying data changes.
+ */
+public class CandyTableModel extends AbstractTableModel
+
+/**
+ * Swing view frame for the Candy Shop application.
+ * Builds the themed form, inventory table, dialogs, and custom-painted UI components.
+ */
+public class CandyView extends JFrame
+
+/**
+ * Subclass of Candy representing chocolate items.
+ * Tracks dark chocolate status and applies a 10% price premium in calculateSpecialPrice().
+ */
+public class ChocolateCandy extends Candy
+
+/**
+ * Subclass of Candy representing gummy items.
+ * Tracks sour flavor status and applies a 10% discount in calculateSpecialPrice().
+ */
+public class GummyCandy extends Candy
